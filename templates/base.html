@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}LifeLink – Blood & Organ Donation Hub{% endblock %}</title>
+  <meta name="description" content="Register as a blood or organ donor. Save lives across India with LifeLink.">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❤️</text></svg>">
+</head>
+<body>
+
+<!-- Cursor -->
+<div class="cursor"></div>
+<div class="cursor-ring"></div>
+
+<!-- Loading bar -->
+<div id="loading-bar"></div>
+
+<!-- Page veil transition -->
+<div class="page-veil"></div>
+
+<!-- ── NAVBAR ───────────────────────────────────── -->
+<nav class="navbar">
+  <a href="/" class="logo">Life<em>Link</em></a>
+
+  <ul class="nav-links">
+    <li><a href="/">Home</a></li>
+    <li><a href="/about">About</a></li>
+    <li><a href="/search">Find Donors</a></li>
+    <li><a href="/contact">Contact</a></li>
+    <li><a href="/future">Future</a></li>
+  </ul>
+
+  <div class="nav-actions">
+    {% if session.get('user_id') %}
+      <a href="/dashboard" class="nav-btn">👤 {{ session.user_name.split()[0] }}</a>
+      <a href="/logout" class="nav-btn">Logout</a>
+    {% elif session.get('admin_id') %}
+      <a href="/admin" class="nav-btn">🛡 Admin</a>
+      <a href="/admin/logout" class="nav-btn">Logout</a>
+    {% else %}
+      <a href="/login" class="nav-btn">Login</a>
+      <a href="/register" class="nav-btn primary">❤️ Register</a>
+    {% endif %}
+  </div>
+
+  <div class="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ── CONTENT ─────────────────────────────────── -->
+{% block content %}{% endblock %}
+
+<!-- ── FOOTER ─────────────────────────────────── -->
+<footer>
+  <div class="footer-grid">
+    <div class="f-brand">
+      <a href="/" class="logo">Life<em>Link</em></a>
+      <p>Connecting donors and patients across India. Every registration is a promise — a commitment to give someone else a chance at life.</p>
+      <div style="display:flex;align-items:center;gap:.5rem;margin-top:1.2rem;color:var(--crimson);font-size:.82rem;font-weight:600">
+        <span style="animation:pulse-dot 1.8s infinite;width:8px;height:8px;border-radius:50%;background:var(--crimson);display:inline-block"></span>
+        24/7 Active Network
+      </div>
+    </div>
+    <div>
+      <p class="f-heading">Navigate</p>
+      <ul class="f-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/about">About Donation</a></li>
+        <li><a href="/donate">Register</a></li>
+        <li><a href="/search">Find Donors</a></li>
+        <li><a href="/future">Future Plans</a></li>
+        <li><a href="/contact">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="f-heading">Donate</p>
+      <ul class="f-links">
+        <li><a href="#">Blood</a></li>
+        <li><a href="#">Kidney</a></li>
+        <li><a href="#">Liver</a></li>
+        <li><a href="#">Cornea</a></li>
+        <li><a href="#">Plasma</a></li>
+        <li><a href="#">Stem Cells</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="f-heading">Contact</p>
+      <div class="f-contact">
+        <div>✉ <a href="mailto:arjunkumarazmeera@gmail.com">arjunkumarazmeera@gmail.com</a></div>
+        <div>📞 <a href="tel:9000526237">+91 9000526237</a></div>
+        <div>📍 Hyderabad, Telangana</div>
+        <div>🕐 Always Open</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 LifeLink. Built with ❤️ to save lives.</p>
+    <div class="social-row">
+      <a href="#" class="social-btn" title="Twitter">𝕏</a>
+      <a href="#" class="social-btn" title="LinkedIn">in</a>
+      <a href="#" class="social-btn" title="Facebook">f</a>
+      <a href="#" class="social-btn" title="Instagram">◻</a>
+    </div>
+  </div>
+</footer>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

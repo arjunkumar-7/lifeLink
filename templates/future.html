@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Future Updates | LifeLink{% endblock %}
+{% block content %}
+
+<div class="page-hero">
+  <span class="s-label">Roadmap</span>
+  <h1 class="s-title">The Future of <em>LifeLink</em></h1>
+  <p class="s-sub">We're just getting started. Here's what's coming — a fully AI-powered, privacy-first, hospital-integrated donation platform.</p>
+</div>
+
+<div class="section">
+  <span class="s-label aos">Coming Soon</span>
+  <h2 class="s-title aos mb-3">What's <span class="g">Next</span></h2>
+  <div class="future-grid">
+    {% set features = [
+      ('🤖','AI Donor Matching','coming','AI analyses blood type, organ compatibility, location, and medical urgency to match donors and recipients with near-perfect precision — in under 3 seconds.'),
+      ('📍','Live Location Tracking','coming','GPS-based real-time donor map showing available donors within configurable radius. Emergency mode pings nearest 10 donors instantly.'),
+      ('📱','Mobile App (iOS & Android)','coming','Native apps with push notifications, donor availability toggle, emergency alerts, and hospital integrations — all in your pocket.'),
+      ('🏥','Hospital Authorization System','planned','Direct API integration with registered hospitals and blood banks. Verified medical professionals can request donors with verified urgency tags.'),
+      ('🪪','Aadhaar-based Verification','planned','Secure eKYC integration with UIDAI to verify donor identity in under 60 seconds — eliminating fake registrations entirely.'),
+      ('📧','Smart Notification Engine','planned','Automated emails and SMS when compatible donors register in your city. Priority alerts for O− blood during emergencies.'),
+      ('🛡️','Privacy-First Masked Contacts','planned','Donor contact details masked by default. A secure relay system allows communication without exposing phone numbers or emails publicly.'),
+      ('📊','Donation Analytics Dashboard','planned','Real-time nationwide blood shortage maps, organ demand forecasting, and city-wise availability heat maps for patients and hospitals.'),
+      ('🌐','Multi-language Support','idea','Support for Hindi, Telugu, Tamil, Kannada, Bengali, and 12 other Indian languages — making LifeLink accessible to every corner of India.'),
+      ('🔗','Blockchain Donor Records','idea','Immutable, privacy-preserving donation history on blockchain. Donors earn verifiable credentials. Hospitals trust records they can verify.'),
+      ('💬','In-app Messaging','idea','Encrypted chat between donors and recipients — without revealing personal contact details until both parties consent.'),
+      ('🎖️','Donor Rewards Program','idea','Gamified impact scores, badges, certificates, and partnerships with healthcare brands to reward regular donors.'),
+    ] %}
+    {% for f in features %}
+    <div class="future-card aos">
+      <div class="fc-icon">{{ f[0] }}</div>
+      <span class="fc-status fcs-{{ f[2] }}">
+        {% if f[2] == 'coming' %}🔥 Coming Soon
+        {% elif f[2] == 'planned' %}📅 Planned
+        {% else %}💡 Concept{% endif %}
+      </span>
+      <h3>{{ f[1] }}</h3>
+      <p>{{ f[3] }}</p>
+    </div>
+    {% endfor %}
+  </div>
+
+  <!-- CTA -->
+  <div style="text-align:center;margin-top:5rem;padding:4rem;background:linear-gradient(135deg,rgba(193,39,45,.1),rgba(212,168,67,.05));border:1px solid var(--glass-border);border-radius:var(--radius-xl)">
+    <h2 style="font-family:var(--font-display);font-size:2.2rem;font-weight:700;margin-bottom:1rem">Help Shape the Future</h2>
+    <p class="text-muted" style="max-width:500px;margin:0 auto 2rem;line-height:1.75">
+      Have an idea for LifeLink? Want to contribute to our mission? 
+      We welcome developers, designers, medical professionals, and advocates.
+    </p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+      <a href="/contact" class="btn btn-crimson btn-md">Share Your Ideas</a>
+      <a href="/register" class="btn btn-ghost btn-md">Join as Donor</a>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

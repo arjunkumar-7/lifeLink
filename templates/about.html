@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}About Donation | LifeLink{% endblock %}
+{% block content %}
+
+<div class="page-hero">
+  <span class="s-label">Our Mission</span>
+  <h1 class="s-title">Why <em>Donation</em> Changes Everything</h1>
+  <p class="s-sub">The numbers are stark, the need is urgent, and your decision can change someone's story forever.</p>
+</div>
+
+<div class="section">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center">
+    <div>
+      <span class="s-label aos">The Crisis</span>
+      <h2 class="s-title aos">India's <span class="g">Donation Gap</span></h2>
+      <p class="s-sub aos" style="max-width:none;margin-bottom:2rem">India is home to 1.4 billion people, yet has one of the world's lowest organ donation rates — just 0.8 donors per million people, compared to 30+ in developed nations.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+        {% for s in [
+          ('500K+','patients on organ waitlists','🏥'),
+          ('25','die daily needing a kidney','💔'),
+          ('41,000','units of blood needed daily','🩸'),
+          ('8 lives','saved by one organ donor','✨'),
+        ] %}
+        <div class="card" style="padding:1.4rem;text-align:center" class="aos">
+          <div style="font-size:1.5rem;margin-bottom:.4rem">{{ s[2] }}</div>
+          <div style="font-family:var(--font-display);font-size:1.6rem;font-weight:700;background:linear-gradient(135deg,var(--crimson),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent">{{ s[0] }}</div>
+          <div style="font-size:.75rem;color:var(--text-muted);margin-top:.25rem">{{ s[1] }}</div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="aos-right">
+      <div style="background:linear-gradient(135deg,rgba(193,39,45,.12),rgba(212,168,67,.06));border:1px solid rgba(193,39,45,.25);border-radius:var(--radius-xl);padding:3rem;text-align:center">
+        <div style="font-size:8rem;animation:hero-pulse 2s infinite">❤️</div>
+        <p style="color:var(--text-muted);line-height:1.8;margin-top:1rem;font-style:italic">"The measure of a life is not its duration but its donation." <br>— Peter Marshall</p>
+        <a href="/register" class="btn btn-crimson btn-md mt-3">Register as Donor</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div style="background:var(--navy-mid);padding:6rem 0">
+<div class="section">
+  <span class="s-label aos">The Journey</span>
+  <h2 class="s-title aos">What Happens <span class="g">After You Register</span></h2>
+  <div class="timeline mt-4">
+    {% for step in [
+      ('🩸','You Register','Your profile goes live on LifeLink immediately. Patients and hospitals can find you.'),
+      ('📞','You\'re Contacted','Someone in need or a medical professional reaches out directly. You\'re never pressured.'),
+      ('🏥','Medical Check','A brief health screening confirms the donation is safe for both parties.'),
+      ('❤️','The Donation','Carried out with full medical supervision. Painless, dignified, life-changing.'),
+      ('🌟','A Life is Saved','A family gets to keep their loved one. Your name means miracle to them.'),
+    ] %}
+    <div class="tl-item aos d{{ loop.index }}">
+      <div class="tl-dot">{{ step[0] }}</div>
+      <div>
+        <h3>{{ step[1] }}</h3>
+        <p>{{ step[2] }}</p>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+</div>
+
+<div class="section">
+  <span class="s-label aos">Facts vs Myths</span>
+  <h2 class="s-title aos">Clearing <em>Misconceptions</em></h2>
+  <div class="facts-grid mt-4">
+    {% for f in [
+      ('✅','Blood replenishes in 56 days','Your body fully recovers from a blood donation in under two months. You can donate safely 6 times a year.'),
+      ('❌','Myth: Doctors won\'t save donors','Completely false. Medical professionals are legally and ethically bound to save every patient regardless of donor status.'),
+      ('✅','Living donation is possible','You can donate one kidney or part of your liver while living a full, normal, healthy life.'),
+      ('❌','Myth: Religion forbids it','Islam, Christianity, Hinduism, Sikhism, Buddhism — all major faiths endorse donation as an act of compassion and charity.'),
+      ('✅','Age is not a barrier','People 18–65 can donate blood. Even those 70+ can donate corneas and tissue. Every body has something to give.'),
+      ('❌','Myth: Rich patients get organs first','Organs are matched purely on medical urgency and biological compatibility — never on wealth, caste, or status.'),
+    ] %}
+    <div class="fact-item aos">
+      <span class="fact-icon">{{ f[0] }}</span>
+      <div class="fact-body">
+        <h4>{{ f[1] }}</h4>
+        <p>{{ f[2] }}</p>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<div style="text-align:center;padding:5rem 3.5rem;background:linear-gradient(135deg,var(--crimson-deep),var(--navy));border-radius:var(--radius-xl);margin:2rem 3.5rem">
+  <div style="font-size:4rem;margin-bottom:1rem">❤️</div>
+  <h2 style="font-family:var(--font-display);font-size:2.8rem;font-weight:700;margin-bottom:1rem">Ready to Save Lives?</h2>
+  <p style="color:var(--text-muted);max-width:520px;margin:0 auto 2rem;line-height:1.75">
+    Registration is completely free and takes 5 minutes. Your decision today could be the miracle someone else is praying for tonight.
+  </p>
+  <a href="/register" class="btn btn-crimson btn-lg">❤️ Register as Donor Today</a>
+</div>
+
+{% endblock %}

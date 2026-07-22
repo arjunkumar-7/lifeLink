@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block title %}Register as Donor | LifeLink{% endblock %}
+{% block content %}
+<div class="auth-page">
+  <div class="auth-box">
+    <div class="auth-logo">Life<em>Link</em></div>
+    <p class="auth-sub">Create your donor account and start saving lives</p>
+
+    <div class="card form-card">
+      <form id="register-form" autocomplete="off">
+        <div class="form-grid">
+          <!-- Name -->
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input class="form-input" name="name" type="text" placeholder="Your full name">
+            <span class="field-err" data-err="name"></span>
+          </div>
+          <!-- Age -->
+          <div class="form-group">
+            <label class="form-label">Age (18–65)</label>
+            <input class="form-input" name="age" type="number" placeholder="e.g. 28" min="18" max="65">
+            <span class="field-err" data-err="age"></span>
+          </div>
+          <!-- Gender -->
+          <div class="form-group">
+            <label class="form-label">Gender</label>
+            <select class="form-select form-input" name="gender">
+              <option value="">Select gender</option>
+              <option>Male</option><option>Female</option>
+              <option>Other</option><option>Prefer not to say</option>
+            </select>
+            <span class="field-err" data-err="gender"></span>
+          </div>
+          <!-- Blood Group -->
+          <div class="form-group">
+            <label class="form-label">Blood Group</label>
+            <select class="form-select form-input" name="blood_group">
+              <option value="">Select blood group</option>
+              {% for bg in ['A+','A−','B+','B−','AB+','AB−','O+','O−'] %}
+              <option>{{ bg }}</option>
+              {% endfor %}
+            </select>
+            <span class="field-err" data-err="blood_group"></span>
+          </div>
+          <!-- Email -->
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input class="form-input" name="email" type="email" placeholder="you@email.com">
+            <span class="field-err" data-err="email"></span>
+          </div>
+          <!-- Phone -->
+          <div class="form-group">
+            <label class="form-label">Phone Number</label>
+            <input class="form-input" name="phone" type="tel" placeholder="+91 00000 00000">
+            <span class="field-err" data-err="phone"></span>
+          </div>
+          <!-- Organ -->
+          <div class="form-group">
+            <label class="form-label">What Can You Donate?</label>
+            <select class="form-select form-input" name="organ">
+              <option value="">Select donation type</option>
+              {% for o in ['Blood','Kidney','Liver','Heart','Lungs','Pancreas','Cornea','Plasma','Stem Cells','Small Intestine'] %}
+              <option>{{ o }}</option>
+              {% endfor %}
+            </select>
+            <span class="field-err" data-err="organ"></span>
+          </div>
+          <!-- Location -->
+          <div class="form-group">
+            <label class="form-label">City / Location</label>
+            <input class="form-input" name="location" type="text" placeholder="e.g. Hyderabad, Telangana">
+            <span class="field-err" data-err="location"></span>
+          </div>
+          <!-- Password -->
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <input class="form-input" name="password" type="password" placeholder="Min. 8 characters" data-pw-strength="reg">
+            <div class="pw-strength" data-pw-bars="reg">
+              <div class="pw-bar"></div><div class="pw-bar"></div>
+              <div class="pw-bar"></div><div class="pw-bar"></div>
+            </div>
+            <div class="pw-label" data-pw-label="reg"></div>
+            <span class="field-err" data-err="password"></span>
+          </div>
+          <!-- Confirm Password -->
+          <div class="form-group">
+            <label class="form-label">Confirm Password</label>
+            <input class="form-input" name="confirm_password" type="password" placeholder="Repeat password">
+            <span class="field-err" data-err="confirm_password"></span>
+          </div>
+        </div>
+
+        <div style="margin-top:1.2rem;padding:.9rem 1rem;background:var(--crimson-soft);border:1px solid rgba(193,39,45,.25);border-radius:var(--radius-sm);font-size:.82rem;color:var(--text-muted)">
+          🔒 <strong style="color:white">Privacy Protected</strong> — Your data is encrypted. Contact details are only visible to verified seekers in urgent need.
+        </div>
+
+        <div class="form-footer">
+          <button type="submit" class="btn btn-crimson btn-lg" style="width:100%">Create Donor Account ❤️</button>
+          <p class="form-alt">Already registered? <a href="/login">Login here</a></p>
+        </div>
+      </form>
+    </div>
+
+    <!-- Reassurance row -->
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:1.2rem">
+      {% for r in [('🛡️','Secure Data'),('⚡','Instant Listing'),('🤝','No Obligation')] %}
+      <div style="text-align:center;padding:1rem;background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--radius-sm)">
+        <div style="font-size:1.5rem;margin-bottom:.3rem">{{ r[0] }}</div>
+        <div style="font-size:.75rem;font-weight:700;color:var(--text-muted)">{{ r[1] }}</div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

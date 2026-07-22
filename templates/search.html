@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block title %}Find Donors | LifeLink{% endblock %}
+{% block content %}
+<div class="page-hero">
+  <span class="s-label">Donor Network</span>
+  <h1 class="s-title">Find a <em>Life Saver</em></h1>
+  <p class="s-sub">Search verified donors by blood group, organ type, and location. Contact directly — no middlemen.</p>
+</div>
+
+<div class="section">
+  <form id="search-form">
+    <div class="filter-bar">
+      <div class="filter-group">
+        <label class="filter-label">Blood Group</label>
+        <select class="filter-select" id="f-blood">
+          <option value="">All Types</option>
+          {% for bg in ['A+','A−','B+','B−','AB+','AB−','O+','O−'] %}
+          <option {{ 'selected' if blood_group == bg }}>{{ bg }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="filter-group">
+        <label class="filter-label">Donation Type</label>
+        <select class="filter-select" id="f-organ">
+          <option value="">All Types</option>
+          {% for o in ['Blood','Kidney','Liver','Heart','Lungs','Pancreas','Cornea','Plasma','Stem Cells'] %}
+          <option {{ 'selected' if organ == o }}>{{ o }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="filter-group">
+        <label class="filter-label">Location / City</label>
+        <input class="filter-input" id="f-location" placeholder="e.g. Hyderabad" value="{{ location }}">
+      </div>
+      <div class="filter-group">
+        <label class="filter-label">Availability</label>
+        <select class="filter-select" id="f-avail">
+          <option value="">All</option>
+          <option {{ 'selected' if availability == 'Available' }}>Available</option>
+          <option {{ 'selected' if availability == 'Recently Donated' }}>Recently Donated</option>
+          <option {{ 'selected' if availability == 'Not Available' }}>Not Available</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-crimson btn-md" style="white-space:nowrap;flex-shrink:0">🔍 Search</button>
+    </div>
+  </form>
+
+  <div class="results-bar">
+    <div class="results-count" id="results-count">
+      <strong>{{ donors|length }}</strong> donor{{ 's' if donors|length != 1 }} found
+    </div>
+    <a href="/register" class="btn btn-ghost btn-sm">+ Register as Donor</a>
+  </div>
+
+  <div class="donor-grid" id="donors-grid">
+    {% if donors %}
+      {% for d in donors %}
+      <div class="card donor-card aos d{{ loop.index % 4 + 1 }}">
+        <div class="dc-top">
+          <div class="dc-avatar">{{ d.name[0].upper() }}</div>
+          <div>
+            <div class="dc-name">{{ d.name }}</div>
+            <div class="dc-meta">{{ d.age }} yrs · {{ d.gender }}</div>
+          </div>
+        </div>
+        <div class="badge-row">
+          <span class="badge badge-blood">🩸 {{ d.blood_group }}</span>
+          <span class="badge badge-organ">🫀 {{ d.organ }}</span>
+          <span class="badge badge-loc">📍 {{ d.location }}</span>
+          {% if d.availability == 'Available' %}
+            <span class="badge badge-avail">● Available</span>
+          {% elif d.availability == 'Recently Donated' %}
+            <span class="badge badge-recent">● Recently Donated</span>
+          {% else %}
+            <span class="badge badge-unavail">● Unavailable</span>
+          {% endif %}
+          {% if d.verified %}<span class="badge badge-verified">✓ Verified</span>{% endif %}
+        </div>
+        <div class="dc-actions">
+          <a href="mailto:{{ d.email }}" class="action-btn email">✉ Email</a>
+          <a href="sms:{{ d.phone }}"  class="action-btn sms">💬 SMS</a>
+          <a href="tel:{{ d.phone }}"  class="action-btn call">📞 Call</a>
+        </div>
+      </div>
+      {% endfor %}
+    {% else %}
+      <div class="no-donors">
+        <span class="nd-icon">🔍</span>
+        <h3>No Donors Found</h3>
+        <p>Try adjusting your filters, or <a href="/register" style="color:var(--crimson)">register to be the first!</a></p>
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

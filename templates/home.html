@@ -1,0 +1,179 @@
+{% extends "base.html" %}
+{% block title %}LifeLink – You Can Save Lives Today ❤️{% endblock %}
+{% block content %}
+
+<!-- ═══ HERO ═══════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+
+  <div class="hero-content">
+    <!-- Left side -->
+    <div>
+      <div class="hero-tag">
+        <span class="pulse-dot"></span>
+        National Donor Network · India
+      </div>
+      <h1 class="hero-title">
+        <span class="t1">You Can</span>
+        <span class="t2">Save Lives</span>
+        <span class="t3">Today ❤️</span>
+      </h1>
+      <p class="hero-desc">
+        Every 2 seconds someone in India needs blood. One organ donor can save up to 8 lives. 
+        Be the reason a family gets to keep their loved one.
+      </p>
+      <div class="hero-cta">
+        <a href="/register" class="btn btn-crimson btn-lg"><span>❤️ Become a Donor</span></a>
+        <a href="/search"   class="btn btn-ghost   btn-lg"><span>Find Donors →</span></a>
+      </div>
+      <div class="hero-stats">
+        <div class="h-stat">
+          <div class="num"><span data-count="{{ total }}">{{ total }}</span>+</div>
+          <div class="lbl">Donors Registered</div>
+        </div>
+        <div class="h-stat">
+          <div class="num"><span data-count="{{ avail }}">{{ avail }}</span></div>
+          <div class="lbl">Available Now</div>
+        </div>
+        <div class="h-stat">
+          <div class="num"><span data-count="{{ verif }}">{{ verif }}</span></div>
+          <div class="lbl">Verified Donors</div>
+        </div>
+      </div>
+    </div>
+    <!-- Right side — heartbeat visual -->
+    <div class="hero-visual">
+      <div class="hv-ring hv-ring-1"></div>
+      <div class="hv-ring hv-ring-2"></div>
+      <div class="hv-ring hv-ring-3"></div>
+      <div class="hv-center">
+        <span class="hv-heart">❤️</span>
+      </div>
+      <div class="ecg-wrap">
+        <svg viewBox="0 0 340 60" xmlns="http://www.w3.org/2000/svg" width="340" height="60">
+          <polyline class="ecg-path" points="0,30 30,30 45,8 55,52 65,4 75,56 85,30 120,30 150,30 180,30 195,8 205,52 215,4 225,56 235,30 340,30"
+            fill="none" stroke="#C1272D" stroke-width="2" opacity=".8"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-cue">
+    <span>Scroll</span>
+    <span class="arrow">↓</span>
+  </div>
+</section>
+
+<!-- ═══ WHY DONATE ══════════════════════════════ -->
+<div style="background:var(--navy-mid); padding:6rem 0">
+<div class="section">
+  <span class="s-label aos">Why It Matters</span>
+  <h2 class="s-title aos">Every Drop, <em>Every Organ</em> Counts</h2>
+  <p class="s-sub aos">India faces one of the world's largest donation shortfalls. Here's why each registration is life-changing.</p>
+  <div class="info-grid" style="margin-top:2.5rem">
+    {% set cards = [
+      ('🩸','Blood Donation','Blood cannot be manufactured. Donating every 56 days is safe and replenishes fully. One donation can save 3 lives.','d1'),
+      ('🫀','Organ Donation','Over 500,000 people await organs. A single posthumous donor can give 8 people a second chance at life.','d2'),
+      ('👁️','Cornea & Tissue','More than 1 million Indians are corneal-blind. Two corneas from one donor restore sight to two people.','d3'),
+    ] %}
+    {% for c in cards %}
+    <div class="card info-card aos {{ c[3] }}">
+      <span class="icon">{{ c[0] }}</span>
+      <h3>{{ c[1] }}</h3>
+      <p>{{ c[2] }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+</div>
+
+<!-- ═══ BLOOD TYPES ═════════════════════════════ -->
+<div class="section">
+  <span class="s-label aos">Compatibility</span>
+  <h2 class="s-title aos">All Blood Types <span class="g">Welcome</span></h2>
+  <p class="s-sub aos mb-3">Every blood group is precious. O− donors are universal — we need you all.</p>
+  <div class="blood-grid aos">
+    {% for bg in ['A+','A−','B+','B−','AB+','AB−','O+','O−'] %}
+    <div class="blood-pill">{{ bg }}</div>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- ═══ RECENT DONORS ═══════════════════════════ -->
+{% if recent %}
+<div style="background:var(--navy-mid); padding:6rem 0">
+<div class="section">
+  <span class="s-label aos">Community</span>
+  <h2 class="s-title aos">Recent <em>Heroes</em></h2>
+  <p class="s-sub aos">Meet some of our amazing verified donors — ordinary people doing extraordinary things.</p>
+  <div class="donor-grid" style="margin-top:2.5rem">
+    {% for d in recent %}
+    <div class="card donor-card aos d{{ loop.index }}">
+      <div class="dc-top">
+        <div class="dc-avatar">{{ d.name[0] }}</div>
+        <div>
+          <div class="dc-name">{{ d.name }}</div>
+          <div class="dc-meta">{{ d.age }} yrs · {{ d.gender }}</div>
+        </div>
+      </div>
+      <div class="badge-row">
+        <span class="badge badge-blood">🩸 {{ d.blood_group }}</span>
+        <span class="badge badge-organ">🫀 {{ d.organ }}</span>
+        <span class="badge badge-loc">📍 {{ d.location }}</span>
+        {% if d.verified %}<span class="badge badge-verified">✓ Verified</span>{% endif %}
+      </div>
+      <div class="dc-actions">
+        <a href="mailto:{{ d.email }}" class="action-btn email">✉ Email</a>
+        <a href="sms:{{ d.phone }}"  class="action-btn sms">💬 SMS</a>
+        <a href="tel:{{ d.phone }}"  class="action-btn call">📞 Call</a>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="text-center mt-4">
+    <a href="/search" class="btn btn-ghost btn-md">View All Donors →</a>
+  </div>
+</div>
+</div>
+{% endif %}
+
+<!-- ═══ HOW IT WORKS ════════════════════════════ -->
+<div class="section">
+  <span class="s-label aos">Simple Steps</span>
+  <h2 class="s-title aos">How <span class="g">LifeLink</span> Works</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1.5rem;margin-top:2.5rem">
+    {% for step in [
+      ('01','📋','Register','Fill your donor profile — takes 5 minutes. Instant listing.','d1'),
+      ('02','✅','Get Verified','Admin verifies your profile. Adds credibility to donors.','d2'),
+      ('03','📞','Get Contacted','Patients/hospitals find and contact you directly via call, SMS, or email.','d3'),
+      ('04','🦸','Save a Life','Complete the donation. Become someone\'s hero forever.','d4'),
+    ] %}
+    <div class="card info-card aos {{ step[4] }}">
+      <span style="font-size:.68rem;font-weight:700;letter-spacing:3px;color:var(--crimson);display:block;margin-bottom:.8rem">STEP {{ step[0] }}</span>
+      <span class="icon">{{ step[1] }}</span>
+      <h3>{{ step[2] }}</h3>
+      <p>{{ step[3] }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- ═══ CTA BAND ════════════════════════════════ -->
+<div style="background:linear-gradient(135deg,var(--crimson-deep) 0%,#1a0a0a 100%);padding:7rem 3.5rem;text-align:center;border-top:1px solid var(--glass-border);border-bottom:1px solid var(--glass-border)">
+  <span class="s-label" style="display:block;text-align:center;margin-bottom:1rem">Take Action Now</span>
+  <h2 style="font-family:var(--font-display);font-size:clamp(2.2rem,5vw,3.8rem);font-weight:700;margin-bottom:1.2rem">
+    Be Someone's <em style="color:var(--gold-light)">Miracle</em> Today
+  </h2>
+  <p style="color:var(--text-muted);max-width:540px;margin:0 auto 2.5rem;line-height:1.75">
+    Registration is free, takes 5 minutes, and could directly save a human life. 
+    Join our growing network of life savers across India.
+  </p>
+  <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+    <a href="/register" class="btn btn-crimson btn-lg"><span>❤️ Register Now — Free</span></a>
+    <a href="/about"    class="btn btn-ghost   btn-lg"><span>Learn More</span></a>
+  </div>
+</div>
+
+{% endblock %}
